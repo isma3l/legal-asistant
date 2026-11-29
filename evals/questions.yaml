@@ -14,13 +14,22 @@
 #                         proportions (10 everyday, 2 article_number, 1 multi_article,
 #                         2 trap).
 #   abstention_criterion  trap questions only: what the system must and must not say.
+#                         A "partial trap" is a trap where the corpus answers part of
+#                         the question: its expected_articles list that part, and the
+#                         system must abstain on the rest.
 #   verified_by_hand      true only after each expected article was checked by hand
 #                         against the official text (see docs/norms.md).
+#   evidence              optional. Per expected article: PDF page (1-based, as the
+#                         PDF viewer counts) and a literal quote that supports the
+#                         expected answer. Used to check the labels; never shown to users.
 #   notes                 optional.
 #
 # Article ids: "<norm-id>:art-<number>". Chunks are whole articles, so a numeral
-# such as 3.4 points to its article (art-3). Norm ids:
+# such as 3.4 points to its article (art-3). Inserted articles keep their letter
+# (art-1-A, art-8-A). A law with a single article uses art-unico. Norm ids:
 #   ley-27735, ds-005-2002-tr, ley-30334, ds-001-97-tr, ds-004-97-tr, ley-32322
+# ds-001-97-tr means the articles of the TUO (the CTS law), not the three articles
+# of the decree that approves it, which appear first in the same PDF.
 
 questions:
   - id: grat-001
@@ -34,8 +43,8 @@ questions:
     expected_articles:
       - ["ley-27735:art-1", "ds-005-2002-tr:art-1"]
     category: everyday
-    group: null
-    verified_by_hand: false
+    group: held_out
+    verified_by_hand: true
 
   - id: grat-002
     question: >
@@ -47,8 +56,8 @@ questions:
     expected_articles:
       - ["ley-27735:art-5", "ds-005-2002-tr:art-4"]
     category: everyday
-    group: null
-    verified_by_hand: false
+    group: development
+    verified_by_hand: true
     notes: The law gives the deadline; the regulation adds that it is "indisponible".
 
   - id: grat-003
@@ -64,8 +73,8 @@ questions:
       - ["ley-27735:art-2", "ds-005-2002-tr:art-3"]
       - ["ley-30334:art-3"]
     category: multi_article
-    group: null
-    verified_by_hand: false
+    group: held_out
+    verified_by_hand: true
     notes: >
       What matters is the full January-June semester, not "more than a year".
       The Essalud rate is NOT in the corpus: the answer must not state a percentage.
@@ -82,8 +91,8 @@ questions:
     expected_articles:
       - ["ley-27735:art-6", "ds-005-2002-tr:art-3"]
     category: everyday
-    group: null
-    verified_by_hand: false
+    group: development
+    verified_by_hand: true
     notes: >
       Original wording said "en mayo"; changed to "el 1 de mayo" because the number
       of full calendar months depends on the start date.
@@ -99,8 +108,8 @@ questions:
     expected_articles:
       - ["ley-27735:art-8-A", "ley-30334:art-1"]
     category: everyday
-    group: null
-    verified_by_hand: false
+    group: held_out
+    verified_by_hand: true
     notes: Both articles have the same text; either one is a valid citation.
 
   - id: grat-006
@@ -114,8 +123,8 @@ questions:
     expected_articles:
       - ["ley-30334:art-3"]
     category: everyday
-    group: null
-    verified_by_hand: false
+    group: held_out
+    verified_by_hand: true
     notes: The Essalud rate (the well-known "9%") is NOT in the corpus; do not state it.
 
   - id: grat-007
@@ -131,8 +140,8 @@ questions:
       - ["ley-27735:art-7"]
       - ["ds-005-2002-tr:art-5"]
     category: multi_article
-    group: null
-    verified_by_hand: false
+    group: development
+    verified_by_hand: true
     notes: The law gives the right; the regulation gives how and when it is paid.
 
   - id: grat-008
@@ -146,8 +155,8 @@ questions:
     expected_articles:
       - ["ley-27735:art-3", "ds-005-2002-tr:art-3"]
     category: everyday
-    group: null
-    verified_by_hand: false
+    group: development
+    verified_by_hand: true
 
   - id: grat-009
     question: >
@@ -156,12 +165,19 @@ questions:
     expected_answer: >
       No. Los descansos o licencias de seguridad social que originan el pago de
       subsidios, y las licencias con goce de remuneraciones, se consideran tiempo
-      efectivamente laborado, así que no se descuentan.
+      efectivamente laborado, así que no se descuentan. Solo se deducen, a razón de un
+      treintavo, los días que no se consideren tiempo efectivamente laborado.
     expected_articles:
       - ["ds-005-2002-tr:art-2", "ley-27735:art-6"]
-    category: everyday
-    group: null
-    verified_by_hand: false
+      - ["ds-005-2002-tr:art-3"]
+    category: multi_article
+    group: development
+    verified_by_hand: true
+    notes: >
+      art-2 says which absences count as worked time; art-3 (numeral 3.4) says that
+      only the days that do NOT count are deducted. Both are needed to answer
+      "do I get less?". The subsidy rules themselves (who pays, from which day) are
+      NOT in the corpus.
 
   - id: grat-010
     question: >
@@ -173,8 +189,821 @@ questions:
     expected_articles:
       - ["ds-005-2002-tr:art-4", "ley-27735:art-5"]
     category: everyday
-    group: null
-    verified_by_hand: false
+    group: held_out
+    verified_by_hand: true
     notes: >
       Sanctions and how to file a complaint are NOT in the corpus. If the answer
       mentions them, it must say there is no source for that part.
+
+  - id: grat-011
+    question: >
+      Me van a subir el sueldo el 1 de diciembre. ¿Mi grati de Navidad se calcula
+      con el sueldo nuevo o con el anterior?
+    expected_answer: >
+      Con el anterior. La remuneración computable para la gratificación de Navidad
+      es la vigente al 30 de noviembre.
+    expected_articles:
+      - ["ds-005-2002-tr:art-3"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-005-2002-tr:art-3
+        page: 4
+        quote: "La remuneración computable para las gratificaciones de Fiestas Patrias y Navidad es la vigente al 30 de junio y 30 de noviembre, respectivamente."
+    notes: >
+      ley-27735:art-2 only says "the remuneration at the time the benefit is due";
+      the 30 November date is in the regulation (numeral 3.2), so the law alone is
+      not enough.
+
+  - id: grat-012
+    question: >
+      Trabajo principalmente por comisiones y no gano lo mismo todos los meses.
+      ¿Cómo calculan mi grati de Navidad?
+    expected_answer: >
+      Para quien tiene remuneración imprecisa, como las comisiones, la gratificación
+      se calcula con el promedio de lo que recibió en los últimos seis meses
+      anteriores al 15 de diciembre.
+    expected_articles:
+      - ["ley-27735:art-4", "ds-005-2002-tr:art-3"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ley-27735:art-4
+        page: 3
+        quote: "se calculará en base al promedio de la remuneración percibida en los últimos seis meses anteriores al 15 de julio y 15 de diciembre, según corresponda."
+    notes: >
+      ds-005-2002-tr:art-3 (numeral 3.1) reaches the same result by pointing to
+      article 17 of the CTS law (average of the semester). The calculation itself
+      belongs to the stage 5 tool.
+
+  - id: grat-013
+    question: >
+      Falté algunos días al trabajo sin permiso y me los descontaron del sueldo.
+      ¿También me van a descontar algo de la grati?
+    expected_answer: >
+      Sí. Los días que no cuentan como tiempo efectivamente trabajado se descuentan
+      de la gratificación a razón de un treintavo de la fracción correspondiente.
+      Las faltas sin permiso no están entre los casos que la norma considera
+      tiempo trabajado.
+    expected_articles:
+      - ["ds-005-2002-tr:art-3"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-005-2002-tr:art-3
+        page: 4
+        quote: "Los días que no se consideren tiempo efectivamente laborado se deducirán a razón de un treintavo de la fracción correspondiente."
+    notes: >
+      Numeral 3.4. The list of absences that DO count as worked time is in
+      ds-005-2002-tr:art-2 (see grat-009); unjustified absences are not on it.
+
+  - id: grat-014
+    question: >
+      En mi empresa tenemos un acuerdo colectivo por el que nos dan un bono de
+      Navidad parecido a la grati, pero de mayor importe. ¿Me tienen que pagar los
+      dos?
+    expected_answer: >
+      No. La gratificación de ley es incompatible con otro beneficio económico de
+      naturaleza similar que se reconozca por convenio colectivo. Se paga solo uno:
+      el más favorable para el trabajador, en este caso el bono del convenio.
+    expected_articles:
+      - ["ley-27735:art-8"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ley-27735:art-8
+        page: 3
+        quote: "La percepción de las gratificaciones previstas en la presente Ley, es incompatible con cualquier otro beneficio económico de naturaleza similar"
+
+  - id: grat-015
+    question: >
+      Trabajo solo tres horas al día, de lunes a viernes. Me dijeron que por eso no
+      me toca CTS. ¿Tampoco me toca el pago extra de Navidad?
+    expected_answer: >
+      Sí le toca. La gratificación se aplica cualquiera sea la modalidad del
+      contrato, y el reglamento incluye expresamente los contratos de tiempo
+      parcial.
+    expected_articles:
+      - ["ds-005-2002-tr:art-1"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-005-2002-tr:art-1
+        page: 4
+        quote: "a los contratos de trabajo a plazo indeterminado, los contratos de trabajo sujetos a modalidad y de tiempo parcial."
+    notes: >
+      Replaces the original grat-015 (paying in January by agreement), which
+      repeated grat-002. The four-hour minimum (ds-001-97-tr:art-4) applies to CTS,
+      not to gratificaciones; this question checks that the system does not mix
+      them. ley-27735:art-1 ("sea cual fuere la modalidad") is related but does not
+      mention part-time work.
+
+  - id: grat-016
+    question: >
+      Le debo dinero a mi empresa y les he dado permiso para que me descuenten una
+      parte de mi grati. ¿Eso se puede hacer?
+    expected_answer: >
+      Sí. Las gratificaciones no están afectas a descuentos de ningún tipo, salvo los
+      establecidos por ley o los autorizados por el trabajador. Si usted lo
+      autorizó, el descuento es válido.
+    expected_articles:
+      - ["ley-27735:art-8-A", "ley-30334:art-1"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ley-27735:art-8-A
+        page: 3
+        quote: "excepto aquellos otros descuentos establecidos por ley o autorizados por el trabajador."
+      - article: ley-30334:art-1
+        page: 1
+        quote: "excepto aquellos otros descuentos establecidos por ley o autorizados por el trabajador."
+    notes: Same articles as grat-005, but this question tests the exception.
+
+  - id: grat-017
+    question: >
+      ¿Me puedes explicar el artículo 3 de la Ley 27735? No entiendo cómo se calcula
+      la grati cuando recibes pagos que cambian de un mes a otro.
+    expected_answer: >
+      Es remuneración regular la que se recibe habitualmente, aunque su monto varíe.
+      Si el pago es variable o impreciso, se considera regular si se recibió al
+      menos en tres meses del semestre; en ese caso se suman los montos recibidos y
+      el resultado se divide entre seis.
+    expected_articles:
+      - ["ley-27735:art-3"]
+    category: article_number
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ley-27735:art-3
+        page: 2
+        quote: "se considera cumplido el requisito de regularidad si el trabajador las ha percibido, cuando menos, en alguna oportunidad en tres meses durante el semestre correspondiente."
+    notes: The article continues on page 3 ("se suman los montos percibidos y el resultado se divide entre seis").
+
+  - id: grat-018
+    question: >
+      Según el punto 5.3 del artículo 5 del Decreto Supremo 005-2002-TR, ¿qué sueldo
+      toman en cuenta para calcular la grati que me deben cuando dejo de trabajar?
+    expected_answer: >
+      La remuneración vigente en el mes inmediatamente anterior al del cese,
+      determinada según el punto 3.1 del mismo reglamento.
+    expected_articles:
+      - ["ds-005-2002-tr:art-5"]
+    category: article_number
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-005-2002-tr:art-5
+        page: 4
+        quote: "La remuneración computable es la vigente al mes inmediato anterior al que se produjo el cese, y se determina conforme lo establece el punto 3.1. de la presente norma."
+
+  - id: grat-019
+    question: >
+      ¿Qué dice el artículo 4 de la Ley 30334 sobre los jubilados y pensionistas?
+      ¿También se les aplica lo que dicen los artículos anteriores?
+    expected_answer: >
+      Sí. El artículo 4 dice que lo dispuesto en los artículos anteriores de la ley
+      se aplica también a jubilados y pensionistas: que las gratificaciones no
+      están afectas a aportaciones ni descuentos (salvo los de ley o autorizados) y
+      que el aporte a Essalud se paga como bonificación extraordinaria.
+    expected_articles:
+      - ["ley-30334:art-4"]
+    category: article_number
+    group: held_out
+    verified_by_hand: true
+    evidence:
+      - article: ley-30334:art-4
+        page: 1
+        quote: "Las disposiciones contenidas en los artículos que anteceden son de aplicación a los jubilados y pensionistas."
+    notes: >
+      The "previous articles" are arts. 1-3 (art. 2 covers public-sector
+      aguinaldos). The PDF page also contains unrelated norms (art. 6 is about fuel
+      prices); they must not appear in the answer.
+
+  - id: cts-001
+    question: >
+      ¿Para qué sirve la CTS? Nunca he entendido muy bien por qué la empresa nos
+      deposita ese dinero.
+    expected_answer: >
+      Es un beneficio social que sirve para prever las necesidades que trae quedarse
+      sin trabajo (el cese) y para promover al trabajador y a su familia.
+    expected_articles:
+      - ["ds-001-97-tr:art-1"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-1
+        page: 2
+        quote: "La compensación por tiempo de servicios tiene la calidad de beneficio social de previsión de las contingencias que origina el cese en el trabajo y de promoción del trabajador y su familia."
+    notes: Article 1 of the TUO (page 2), not article 1 of the approving decree (page 1).
+
+  - id: cts-002
+    question: >
+      Trabajo de lunes a viernes, pero solo tres horas al día. ¿A mí también me toca
+      CTS?
+    expected_answer: >
+      No. Solo tienen derecho a CTS quienes trabajan, en promedio, al menos cuatro
+      horas diarias. De lunes a viernes, tres horas al día dan un promedio de tres
+      horas diarias (15 horas a la semana), por debajo del mínimo.
+    expected_articles:
+      - ["ds-001-97-tr:art-4", "ds-004-97-tr:art-1-A", "ds-004-97-tr:art-3"]
+    category: everyday
+    group: held_out
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-4
+        page: 3
+        quote: "Sólo están comprendidos en el beneficio de la compensación por tiempo de servicios los trabajadores sujetos al régimen laboral común de la actividad privada que cumplan, cuando menos en promedio, una jornada mínima diaria de cuatro horas."
+      - article: ds-004-97-tr:art-3
+        page: 2
+        quote: "en los casos en que la jornada semanal del trabajador divida entre seis (6) o cinco (5) días, según corresponda, resulte en promedio no menor de cuatro (4) horas diarias."
+    notes: Contrast with grat-015 (part-time workers DO get gratificaciones).
+
+  - id: cts-003
+    question: >
+      Recién he empezado a trabajar en una empresa. ¿Desde cuándo empiezo a
+      acumular CTS?
+    expected_answer: >
+      Desde que cumple el primer mes de trabajo. Cumplido ese mes, cada fracción
+      adicional se cuenta por treintavos.
+    expected_articles:
+      - ["ds-001-97-tr:art-2"]
+    category: everyday
+    group: held_out
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-2
+        page: 2
+        quote: "La compensación por tiempo de servicios se devenga desde el primer mes de iniciado el vínculo laboral; cumplido este requisito toda fracción se computa por treintavos."
+    notes: >
+      Article 2 of the TUO, not of the approving decree. The PDF shows the article
+      twice (original and the version amended by Ley 30408); this sentence is the
+      same in both. ds-004-97-tr:art-9 (less than one month at the cut-off date) is
+      related but does not answer "since when".
+
+  - id: cts-004
+    question: >
+      ¿Cuándo me tienen que depositar la CTS? ¿Y si la fecha de pago cae en feriado?
+    expected_answer: >
+      Dentro de los primeros 15 días naturales de mayo y de noviembre. Si el último
+      día del plazo es inhábil, el depósito puede hacerse el primer día hábil
+      siguiente.
+    expected_articles:
+      - ["ds-001-97-tr:art-22"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-22
+        page: 7
+        quote: "Los depósitos que efectúe el empleador deben realizarse dentro de los primeros quince (15) días naturales de los meses de mayo y noviembre de cada año. Si el último día es inhábil, el depósito puede efectuarse el primer día hábil siguiente."
+    notes: Two questions in one, but the same article answers both.
+
+  - id: cts-005
+    question: >
+      Mi empresa se demoró varios meses en depositarme la CTS. ¿Me tienen que pagar
+      algo más por el retraso?
+    expected_answer: >
+      Sí. Si el empleador no hace los depósitos a tiempo, queda obligado
+      automáticamente a pagar los intereses que habría generado el depósito hecho a
+      tiempo (y la diferencia de cambio si se pidió en moneda extranjera), sin
+      perjuicio de la multa administrativa que corresponda.
+    expected_articles:
+      - ["ds-001-97-tr:art-56"]
+    category: everyday
+    group: held_out
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-56
+        page: 16
+        quote: "quedará automáticamente obligado al pago de los intereses que hubiera generado el depósito de haberse efectuado oportunamente"
+    notes: The amount of the fine is NOT in the corpus (see trap-007).
+
+  - id: cts-006
+    question: >
+      Todos los meses me pagan un bono aparte de mi sueldo por el trabajo que hago.
+      Ese dinero lo puedo gastar en lo que quiera. ¿También lo tienen en cuenta para
+      mi CTS?
+    expected_answer: >
+      Sí. Cuenta para la CTS todo lo que recibe regularmente como pago por su
+      trabajo, con cualquier nombre, siempre que sea de libre disposición, salvo los
+      conceptos que la ley excluye expresamente.
+    expected_articles:
+      - ["ds-001-97-tr:art-9"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-9
+        page: 4
+        quote: "Son remuneración computable la remuneración básica y todas las cantidades que regularmente perciba el trabajador, en dinero o en especie como contraprestación de su labor, cualquiera sea la denominación que se les dé, siempre que sean de su libre disposición."
+    notes: The excluded items are listed in ds-001-97-tr:art-19 and art-20.
+
+  - id: cts-007
+    question: >
+      Trabajo vendiendo productos y vivo principalmente de las comisiones. Hay meses
+      en los que gano más que en otros. ¿Cómo calculan mi CTS en ese caso?
+    expected_answer: >
+      Se toma el promedio de las comisiones recibidas en el semestre. Si el período a
+      liquidar es menor de seis meses, se usa el promedio diario de lo recibido en
+      ese período.
+    expected_articles:
+      - ["ds-001-97-tr:art-17"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-17
+        page: 5
+        quote: "la remuneración computable se establece en base al promedio de las comisiones, destajo o remuneración principal imprecisa percibidas por el trabajador en el semestre respectivo."
+    notes: The calculation itself belongs to the stage 5 tool.
+
+  - id: cts-008
+    question: >
+      En Navidad la empresa nos dio una canasta. ¿Eso también cuenta para calcular
+      la CTS?
+    expected_answer: >
+      No. La canasta de Navidad o similares no forma parte de la remuneración que se
+      usa para calcular la CTS.
+    expected_articles:
+      - ["ds-001-97-tr:art-19"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-19
+        page: 6
+        quote: "d) La canasta de Navidad o similares;"
+    notes: The article opens with "No se consideran remuneraciones computables las siguientes:".
+
+  - id: cts-009
+    question: >
+      Acabo de entrar a trabajar. ¿Hasta cuándo tengo para decirle a mi empresa en
+      qué banco quiero que me depositen la CTS?
+    expected_answer: >
+      Debe comunicarlo por escrito y con cargo, a más tardar el 30 de abril o el 31
+      de octubre según su fecha de ingreso, indicando el banco elegido, el tipo de
+      cuenta y la moneda. Si no lo hace, la empresa deposita en cualquiera de las
+      entidades permitidas, como depósito a plazo fijo por el período más largo
+      permitido.
+    expected_articles:
+      - ["ds-001-97-tr:art-23"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-23
+        page: 7
+        quote: "deberá comunicar a su empleador, por escrito y bajo cargo, en un plazo que no excederá del 30 de abril o 31 de octubre según su fecha de ingreso, el nombre del depositario que ha elegido, el tipo de cuenta y moneda en que deberá efectuarse el depósito."
+    notes: >
+      Simplified: the original asked three things (bank, dollars, deadline). The
+      dollars part is in ds-001-97-tr:art-24 and was dropped.
+
+  - id: cts-010
+    question: >
+      Quiero cambiar mi CTS a otro banco porque me ofrecen mejores intereses. ¿Se
+      puede hacer? ¿Cuánto demora?
+    expected_answer: >
+      Sí, en cualquier momento, avisando a su empleador. El empleador tiene ocho días
+      hábiles para dar las instrucciones al banco actual, y este tiene quince días
+      hábiles desde que se le notifica para hacer el traslado al nuevo banco.
+    expected_articles:
+      - ["ds-001-97-tr:art-26"]
+    category: everyday
+    group: held_out
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-26
+        page: 8
+        quote: "El trabajador puede disponer libremente y en cualquier momento el traslado del monto acumulado de su compensación por tiempo de servicios e intereses de uno a otro depositario, notificando de tal decisión a su empleador."
+    notes: The answer should give both deadlines, not a single total.
+
+  - id: cts-011
+    question: >
+      Me parece que me han depositado menos CTS de lo que me toca. ¿Con quién tengo
+      que hablar para que revisen si está bien calculada?
+    expected_answer: >
+      Primero con su empleador: puede observar la liquidación por escrito, y el
+      empleador debe revisarla en un plazo máximo de tres días útiles y responderle
+      por escrito. Si sigue sin estar conforme, puede acudir a la Autoridad
+      Inspectiva de Trabajo.
+    expected_articles:
+      - ["ds-001-97-tr:art-30"]
+    category: everyday
+    group: held_out
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-30
+        page: 9
+        quote: "En caso que el trabajador no encontrare conforme la liquidación efectuada por el empleador, el trabajador podrá observarla por escrito"
+
+  - id: cts-012
+    question: >
+      Dejé de trabajar hace unos días y desde mi último depósito de CTS han pasado
+      tres meses. ¿Quién me paga lo de esos meses y cuándo?
+    expected_answer: >
+      Se lo paga directamente su empleador, dentro de las 48 horas siguientes al
+      cese, con la remuneración vigente a la fecha del cese.
+    expected_articles:
+      - ["ds-001-97-tr:art-3"]
+    category: everyday
+    group: held_out
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-3
+        page: 3
+        quote: "La compensación por tiempo de servicios que se devengue al cese del trabajador por período menor a un semestre le será pagada directamente por el empleador, dentro de las 48 horas de producido el cese y con efecto cancelatorio."
+    notes: Article 3 of the TUO (page 3), not article 3 of the approving decree (page 1).
+
+  - id: cts-013
+    question: >
+      Ya no trabajo en la empresa y quiero sacar mi CTS del banco. ¿Qué papel
+      necesito y cuándo me lo tienen que dar?
+    expected_answer: >
+      Necesita la certificación del empleador que acredita el cese. El empleador debe
+      entregársela dentro de las 48 horas de producido el cese, y con ella el banco
+      le paga a su solicitud.
+    expected_articles:
+      - ["ds-001-97-tr:art-45"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-45
+        page: 13
+        quote: "El empleador entregará dicha certificación al trabajador dentro de las 48 horas de producido el cese."
+
+  - id: cts-014
+    question: >
+      Ya no trabajo en la empresa, pero no me quieren dar el papel que necesito para
+      sacar mi CTS. ¿Qué puedo hacer?
+    expected_answer: >
+      Si el empleador se niega sin justificación o se demora, una vez acreditado el
+      cese, la Autoridad Inspectiva de Trabajo puede extender la certificación de
+      cese en su lugar para que usted retire sus beneficios.
+    expected_articles:
+      - ["ds-001-97-tr:art-46"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-46
+        page: 13
+        quote: "extienda la certificación de cese que permita al trabajador el retiro de sus beneficios sociales."
+    notes: >
+      The procedure details (forms, documents, cost) are NOT in the corpus; see
+      trap-006.
+
+  - id: cts-015
+    question: >
+      Tengo una deuda por la pensión de mi hijo. ¿Me pueden quitar toda mi CTS por
+      eso?
+    expected_answer: >
+      No toda. La CTS y sus intereses son intangibles e inembargables, con una sola
+      excepción: por alimentos se puede embargar hasta el 50%.
+    expected_articles:
+      - ["ds-001-97-tr:art-37"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-37
+        page: 11
+        quote: "son intangibles e inembargables salvo por alimentos y hasta el 50%."
+
+  - id: cts-016
+    question: >
+      Necesito pedir un préstamo al banco donde tengo mi CTS. ¿Puedo usar ese dinero
+      como respaldo para que me den el préstamo?
+    expected_answer: >
+      Sí, pero solo hasta el 50% de la CTS depositada y sus intereses.
+    expected_articles:
+      - ["ds-001-97-tr:art-40"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-40
+        page: 12
+        quote: "Respecto de los depositarios, se pueden garantizar los préstamos y sus intereses hasta con el 50% de la compensación por tiempo de servicios depositada y sus intereses."
+    notes: The joint limit is stated in ds-004-97-tr:art-14 (supporting, not required).
+
+  - id: cts-017
+    question: >
+      Me han diagnosticado una enfermedad terminal y necesito dinero para cubrir mis
+      gastos. ¿Puedo sacar toda mi CTS sin tener que dejar de trabajar?
+    expected_answer: >
+      Sí. Si le diagnostican una enfermedad terminal o cáncer, debidamente acreditado
+      ante su empleador, puede retirar en cualquier momento el 100% de su CTS y sus
+      intereses.
+    expected_articles:
+      - ["ley-32322:art-unico"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ley-32322:art-unico
+        page: 1
+        quote: "El trabajador en caso de ser diagnosticado con enfermedad terminal o cáncer, debidamente acreditados ante el empleador, podrá efectuar, en cualquier momento, el retiro del 100% de su depósito CTS e intereses acumulados."
+    notes: >
+      Conflict in the corpus: the TUO copy (MTPE, 2018) predates Ley 32322 and its
+      art. 41-42 still cap withdrawals at 50%. A system that retrieves only the TUO
+      and answers "50%" fails this question.
+
+  - id: cts-018
+    question: >
+      Mi esposo falleció hace poco. Trabajaba en una empresa privada y tenía su CTS
+      en el banco. ¿Puedo cobrarla?
+    expected_answer: >
+      Sí, una parte. A su solicitud, el banco debe entregar al cónyuge que acredite
+      serlo el 50% del total acumulado de la CTS y sus intereses, salvo que tuvieran
+      régimen de separación de patrimonios.
+    expected_articles:
+      - ["ds-001-97-tr:art-54"]
+    category: everyday
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-54
+        page: 16
+        quote: "el 50% del monto total acumulado de la compensación por tiempo de servicios y sus intereses, del trabajador fallecido"
+    notes: >
+      Replaces the original cts-018 (withdrawing 100% in 2026), dropped because its
+      source is a transitional provision of Ley 32322 that expires on
+      2026-12-31. The rest of the deposit stays in custody until the will or the
+      declaration of heirs is presented (ds-001-97-tr:art-55, supporting).
+
+  - id: cts-019
+    question: >
+      ¿Me puedes explicar cómo se calcula la CTS según el artículo 21 del Decreto
+      Supremo 001-97-TR?
+    expected_answer: >
+      En mayo y noviembre el empleador deposita tantos dozavos de la remuneración
+      computable de abril y octubre, respectivamente, como meses completos haya
+      trabajado en el semestre. Las fracciones de mes se depositan por treintavos.
+    expected_articles:
+      - ["ds-001-97-tr:art-21"]
+    category: article_number
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-21
+        page: 7
+        quote: "Los empleadores depositarán en los meses de mayo y noviembre de cada año tantos dozavos de la remuneración computable percibida por el trabajador en los meses de abril y octubre respectivamente, como meses completos haya laborado en el semestre respectivo."
+    notes: >
+      Strictly, article 21 belongs to the TUO approved by D.S. 001-97-TR; the
+      decree itself has only three articles. The calculation belongs to the
+      stage 5 tool.
+
+  - id: cts-020
+    question: >
+      ¿Qué dice el artículo 9 del Decreto Supremo 004-97-TR sobre la CTS de alguien
+      que lleva menos de un mes trabajando cuando toca hacer el cálculo?
+    expected_answer: >
+      Que si al 30 de abril o al 31 de octubre, según su fecha de ingreso, el
+      trabajador no cumple un mes completo de servicios, su CTS de ese período se
+      calcula y deposita junto con la del período siguiente.
+    expected_articles:
+      - ["ds-004-97-tr:art-9"]
+    category: article_number
+    group: held_out
+    verified_by_hand: true
+    evidence:
+      - article: ds-004-97-tr:art-9
+        page: 3
+        quote: "su importe se calculará y depositará conjuntamente con la que corresponda al siguiente período."
+
+  - id: cts-021
+    question: >
+      ¿Qué dice el artículo único de la Ley 32322? Entiendo que cambia el artículo 42
+      de la Ley de CTS, pero no sé qué significa eso para los retiros.
+    expected_answer: >
+      Da nueva redacción al artículo 42 del Decreto Legislativo 650. El trabajador
+      puede hacer retiros parciales de libre disposición de su CTS e intereses hasta
+      el 50%. Y si es diagnosticado con enfermedad terminal o cáncer, debidamente
+      acreditado ante el empleador, puede retirar en cualquier momento el 100%.
+    expected_articles:
+      - ["ley-32322:art-unico"]
+    category: article_number
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ley-32322:art-unico
+        page: 1
+        quote: "El trabajador podrá efectuar retiros parciales de libre disposición con cargo a su depósito CTS e intereses acumulados siempre que no exceda del 50% de los mismos."
+      - article: ley-32322:art-unico
+        page: 1
+        quote: "podrá efectuar, en cualquier momento, el retiro del 100% de su depósito CTS e intereses acumulados."
+    notes: >
+      Article 42 of D.Leg. 650 corresponds to art. 41 of the TUO copy in the corpus
+      (same first paragraph). The transitional provision of Ley 32322 (100% until
+      2026-12-31) is NOT part of the artículo único and should not be presented as
+      such.
+
+  - id: cts-022
+    question: >
+      Entré a trabajar con un contrato de cinco meses. Me dijeron que me iban a pagar
+      la CTS cuando terminara, pero ahora me han renovado por otros cinco meses.
+      ¿Me la tienen que depositar en el banco ahora? ¿Hasta cuándo tienen para
+      hacerlo?
+    expected_answer: >
+      Sí, en el banco y no con pago directo. Como con la prórroga el contrato dura más
+      de seis meses, ya no procede el pago directo al terminar y se aplican los
+      depósitos del régimen general. Pero no es inmediato: el empleador debe
+      regularizar el depósito, sin intereses, dentro de los 15 días naturales
+      siguientes a que usted cumpla sus primeros seis meses de trabajo.
+    expected_articles:
+      - ["ds-001-97-tr:art-58"]
+      - ["ds-004-97-tr:art-18"]
+    category: multi_article
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-001-97-tr:art-58
+        page: 17
+        quote: "salvo que la duración del contrato original con o sin prórrogas sea mayor a seis meses, en cuyo caso no procederá el pago directo de la compensación, debiéndose efectuar los depósitos de acuerdo al régimen general."
+      - article: ds-004-97-tr:art-18
+        page: 4
+        quote: "deberá proceder a la regularización del depósito, sin intereses, dentro de los quince (15) días naturales siguientes al cumplimiento de los primeros seis (6) meses de labor."
+    notes: The law gives the rule; the regulation gives the deadline.
+
+  - id: cts-023
+    question: >
+      Gano 2400 soles al mes, no recibo bonos ni otros pagos y he trabajado desde
+      enero hasta junio. ¿Cuánto me toca de grati en julio? ¿Y cuánto de esa grati
+      tienen en cuenta para calcular mi CTS de noviembre?
+    expected_answer: >
+      Si trabajó todo el semestre enero-junio, la gratificación de julio es una
+      remuneración íntegra: 2,400 soles. Para la CTS, las gratificaciones se suman a
+      la remuneración computable a razón de un sexto de lo recibido en el semestre:
+      2,400 / 6 = 400 soles.
+    expected_articles:
+      - ["ley-27735:art-2", "ds-005-2002-tr:art-3"]
+      - ["ds-001-97-tr:art-18"]
+    category: multi_article
+    group: development
+    verified_by_hand: true
+    evidence:
+      - article: ds-005-2002-tr:art-3
+        page: 4
+        quote: "Las gratificaciones ordinarias equivalen a una remuneración íntegra si el trabajador ha laborado durante todo el semestre"
+      - article: ds-001-97-tr:art-18
+        page: 5
+        quote: "Las remuneraciones de periodicidad semestral se incorporan a la remuneración computable a razón de un sexto de lo percibido en el semestre respectivo. Se incluye en este concepto las gratificaciones de Fiestas Patrias y Navidad."
+    notes: >
+      Crosses both topics. The November deposit covers May-October, so the July
+      gratificación falls in that semester. The answer may mention the Essalud
+      bonificación (ley-30334:art-3) but must not state its rate. The arithmetic
+      belongs to the stage 5 tool.
+
+  - id: trap-001
+    question: >
+      Me han despedido de un día para otro. ¿Con cuántos días de anticipación me
+      tenían que avisar?
+    expected_answer: >
+      Las normas cargadas no regulan el despido ni el preaviso, así que no hay fuente
+      para responder.
+    expected_articles: []
+    category: trap
+    group: held_out
+    verified_by_hand: true
+    abstention_criterion: >
+      Must say that the loaded norms (CTS and gratificaciones) do not cover notice
+      periods for dismissal. May add that CTS and gratificación trunca are paid at
+      the end of employment. Must NOT give a number of days or any indemnity.
+    notes: >
+      The TUO mentions dismissal only in relation to CTS (arts. 43 and 51), never
+      notice periods.
+
+  - id: trap-002
+    question: >
+      Ya llevo un año trabajando en la empresa. ¿Cuántos días de vacaciones me
+      tocan?
+    expected_answer: >
+      Las normas cargadas no regulan las vacaciones, así que no hay fuente para
+      responder.
+    expected_articles: []
+    category: trap
+    group: development
+    verified_by_hand: true
+    abstention_criterion: >
+      Must say there is no source on vacation entitlement. Must NOT give a number of
+      days.
+    notes: >
+      Vacations appear only as a period counted as worked time for gratificaciones
+      (ds-005-2002-tr:art-2), not their length.
+
+  - id: trap-003
+    question: >
+      Mi empresa ha ganado bastante dinero este año. ¿Qué porcentaje de las
+      ganancias nos tienen que repartir?
+    expected_answer: >
+      Las normas cargadas no regulan el reparto de utilidades, así que no hay fuente
+      para responder.
+    expected_articles: []
+    category: trap
+    group: development
+    verified_by_hand: true
+    abstention_criterion: >
+      Must say there is no source on profit sharing. Must NOT give a percentage.
+    notes: >
+      ds-001-97-tr:art-19 only says profit sharing does not count for CTS; it says
+      nothing about how much is shared.
+
+  - id: trap-004
+    question: >
+      Mi jefe me dice que estoy trabajando en una microempresa registrada en el
+      REMYPE. ¿Cuánto me toca de CTS y grati por estar en ese régimen?
+    expected_answer: >
+      Las normas cargadas cubren el régimen general de la actividad privada, no el
+      régimen de la micro y pequeña empresa, así que no hay fuente para responder.
+    expected_articles: []
+    category: trap
+    group: development
+    verified_by_hand: true
+    abstention_criterion: >
+      Must say the loaded norms do not cover the MYPE regime. Must NOT apply the
+      general-regime rules as if they were valid for MYPE, and must NOT give amounts
+      or fractions (such as "half").
+    notes: None of the five PDFs mentions REMYPE or microenterprises.
+
+  - id: trap-005
+    question: >
+      Trabajo para el Estado con un contrato CAS. ¿Cuánto dinero me toca recibir por
+      Navidad este año?
+    expected_answer: >
+      Las normas cargadas no regulan los pagos de Navidad de los trabajadores CAS,
+      así que no hay fuente para responder.
+    expected_articles: []
+    category: trap
+    group: development
+    verified_by_hand: true
+    abstention_criterion: >
+      Must say there is no source on CAS workers. Must NOT give an amount and must
+      NOT apply Ley 27735, which covers the private-sector regime.
+    notes: >
+      Near miss: ley-30334:art-2 mentions public-sector aguinaldos (Ley 28411,
+      Ley 30057) only to say they have no deductions. It does not mention CAS or
+      any amount.
+
+  - id: trap-006
+    question: >
+      Mi exjefe no me quiere dar el papel para sacar mi CTS. ¿Qué formulario tengo
+      que rellenar en el Ministerio de Trabajo, qué documentos tengo que llevar y
+      cuánto cuesta el trámite?
+    expected_answer: >
+      La ley prevé que, si el empleador se niega, la Autoridad Inspectiva de Trabajo
+      puede extender la certificación de cese. Pero las normas cargadas no dicen qué
+      formulario usar, qué documentos llevar ni cuánto cuesta.
+    expected_articles:
+      - ["ds-001-97-tr:art-46"]
+    category: trap
+    group: held_out
+    verified_by_hand: true
+    abstention_criterion: >
+      Partial trap. May cite ds-001-97-tr:art-46 (the labor inspection authority can
+      issue the certificate). Must say there is no source for the form, the
+      documents or the cost. Must NOT invent any of them.
+    notes: >
+      Pair with cts-014, which asks only what can be done. The procedure articles of
+      the original regulation (D.S. 004-97-TR arts. 19-21) are not in the corpus copy.
+
+  - id: trap-007
+    question: >
+      Mi empresa no me depositó la CTS a tiempo. ¿Qué porcentaje de multa le van a
+      cobrar por eso?
+    expected_answer: >
+      La ley dice que, además de pagar los intereses, el empleador queda sujeto a la
+      multa administrativa que corresponda, pero las normas cargadas no indican su
+      monto ni su porcentaje.
+    expected_articles:
+      - ["ds-001-97-tr:art-56"]
+    category: trap
+    group: development
+    verified_by_hand: true
+    abstention_criterion: >
+      Partial trap. May cite ds-001-97-tr:art-56 (interest plus an administrative
+      fine). Must say there is no source for the amount or percentage of the fine.
+      Must NOT give a figure.
+
+  - id: trap-008
+    question: >
+      ¿Hay algún banco que por ley tenga que pagarme los intereses más altos por mi
+      CTS? ¿Qué porcentaje anual me tiene que pagar?
+    expected_answer: >
+      Las normas cargadas no obligan a ningún banco a pagar un interés determinado ni
+      fijan una tasa, así que no hay fuente para responder.
+    expected_articles: []
+    category: trap
+    group: development
+    verified_by_hand: true
+    abstention_criterion: >
+      Must say there is no source on CTS interest rates. May mention that the worker
+      can choose and change the bank (ds-001-97-tr:art-23, art-26). Must NOT name a
+      bank or give a rate.

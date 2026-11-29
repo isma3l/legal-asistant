@@ -312,3 +312,34 @@ Las 15 held-out son un **examen sorpresa guardado en un cajón**:
       la CTS?", ¿qué pregunta escribiría y qué problema quedaría escondido?
 - [x] P6 – ¿Por qué separar 15 held-out? ¿Qué pasa si las uso para ajustar?
 - [x] P7 – ¿Por qué etiquetar por artículo y no por número de chunk?
+
+---
+
+## Sesión 2026-11-30: compuerta de comprensión
+
+### (a) ¿Con qué se comparan los 5 artículos recuperados? ¿Quién lo escribió y cuándo?
+
+**Tu respuesta:** Se comparan con los artículos esperados. Los escribe una persona con
+conocimiento del dominio (yo), en la Etapa 0, antes de construir el sistema. Se prueba
+cuando el sistema ya está construido.
+
+**Corrección / precisión:** Correcto. Lo importante es que las etiquetas se escriben y se
+congelan antes de que exista el sistema, para que no puedan copiar lo que recupera. Si
+una etiqueta parece mala, se corrige leyendo la norma, nunca mirando la salida del sistema.
+
+### 35 / 15
+
+**Aclaración:** son dos ejes distintos. Categoría (everyday, article_number,
+multi_article, trap) y grupo (development / held_out). El sorteo se hace una sola vez; el
+resultado se escribe en `group` y queda fijo. Las 15 held-out mantienen la mezcla del plan:
+10 everyday, 2 article_number, 1 multi_article, 2 trap. Se corren dos veces: al cerrar la
+Etapa 4 y antes de desplegar.
+
+### (b) ¿Por qué 33/35 tras 20 ajustes del prompt no basta para confiar en el sistema?
+
+**Tu respuesta:** Puede que lo hayas ajustado tanto que se volvió experto en esas preguntas
+en particular, y con una pregunta distinta puede fallar.
+
+**Corrección / precisión:** Correcto. Eso se llama sobreajuste (overfitting). La forma de
+detectarlo es comparar con las held-out, que nunca se miraron: si en desarrollo saca 94% y
+en held-out bastante menos, el ajuste fue a la medida de las 35.
