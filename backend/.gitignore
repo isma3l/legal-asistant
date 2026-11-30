@@ -1,0 +1,14 @@
+# Python virtual environment (recreated with `uv sync`)
+.venv/
+
+# Bytecode and build output
+__pycache__/
+*.py[cod]
+build/
+dist/
+*.egg-info/
+
+# Test and tool caches
+.pytest_cache/
+.coverage
+htmlcov/

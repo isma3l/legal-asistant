@@ -1,0 +1,25 @@
+[project]
+name = "legal-assistant"
+version = "0.1.0"
+description = "Peruvian labor law assistant: RAG over CTS and gratificaciones norms"
+readme = "README.md"
+authors = [
+    { name = "karlo", email = "karlo.ismael@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "psycopg[binary]>=3.3.9",
+    "pymupdf>=2.2",
+]
+
+[project.scripts]
+legal-assistant = "legal_assistant:main"
+
+[build-system]
+requires = ["uv_build>=0.13.9,<0.14.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
